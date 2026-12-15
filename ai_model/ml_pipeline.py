@@ -8,9 +8,7 @@ accident data.
 
 from __future__ import annotations
 
-from typing import Any, Dict
-
-import numpy as np
+from typing import Any, Dict, List
 
 
 class MLRiskArchitecture:
@@ -58,22 +56,19 @@ class MLRiskArchitecture:
         weather_condition: str,
         visibility_meters: float,
         historical_incidents: int,
-    ) -> np.ndarray:
+    ) -> List[List[float]]:
         """Convert road telemetry and context into a standardized feature vector."""
-        return np.array(
+        return [
             [
-                [
-                    float(violation_rate),
-                    float(avg_speed) / max(float(speed_limit), 1.0),
-                    float(speed_std),
-                    float(self.CONDITION_INDEX.get(road_condition.lower(), 1)),
-                    float(self.WEATHER_INDEX.get(weather_condition.lower(), 0)),
-                    float(visibility_meters),
-                    float(historical_incidents),
-                ]
-            ],
-            dtype=float,
-        )
+                float(violation_rate),
+                float(avg_speed) / max(float(speed_limit), 1.0),
+                float(speed_std),
+                float(self.CONDITION_INDEX.get(road_condition.lower(), 1)),
+                float(self.WEATHER_INDEX.get(weather_condition.lower(), 0)),
+                float(visibility_meters),
+                float(historical_incidents),
+            ]
+        ]
 
     def get_architecture_metadata(self) -> Dict[str, Any]:
         """Return honest status metadata about the ML pipeline."""

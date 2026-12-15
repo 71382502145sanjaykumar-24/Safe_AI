@@ -35,7 +35,12 @@ class SafeWayStore:
     """Unified data store for SAFEWAY AI collections."""
 
     def __init__(self, data_file: Optional[str] = None) -> None:
-        self.data_file = Path(data_file or Path(__file__).parent / "demo_data.json")
+        if data_file:
+            self.data_file = Path(data_file)
+        elif os.getenv("VERCEL"):
+            self.data_file = Path("/tmp/safeway_demo_data.json")
+        else:
+            self.data_file = Path(__file__).parent / "demo_data.json"
         self.risk_engine = RoadRiskEngine()
         self.ml_arch = MLRiskArchitecture()
         self.firestore_db = None
@@ -75,9 +80,13 @@ class SafeWayStore:
                 pass
 
     def _save(self) -> None:
-        self.data_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.data_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, indent=2)
+        try:
+            self.data_file.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.data_file, "w", encoding="utf-8") as f:
+                json.dump(self.state, f, indent=2)
+        except OSError:
+            # Read-only filesystem fallback: keep state in memory
+            pass
 
     def _load_or_seed(self) -> Dict[str, Any]:
         if self.data_file.exists():

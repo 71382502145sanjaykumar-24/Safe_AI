@@ -8,10 +8,17 @@ sample historical incident context.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import math
 from typing import Any, Dict, List
 
-import numpy as np
-import pandas as pd
+try:
+    import numpy as np
+    import pandas as pd
+    _HAS_DATA_LIBS = True
+except ImportError:
+    np = None
+    pd = None
+    _HAS_DATA_LIBS = False
 
 
 class RoadRiskEngine:
@@ -74,14 +81,22 @@ class RoadRiskEngine:
         # 1. Speed Pattern & Violation Risk (0 - 35 pts)
         speeds = [float(r.get("speedKmh", 0)) for r in speed_readings if r.get("speedKmh") is not None]
         if speeds:
-            df = pd.DataFrame({"speed": speeds})
-            avg_speed = float(df["speed"].mean())
-            max_speed = float(df["speed"].max())
-            std_speed = float(df["speed"].std(ddof=0)) if len(speeds) > 1 else 0.0
-            violations = df[df["speed"] > speed_limit]
-            violation_rate = float(len(violations) / len(df))
+            if _HAS_DATA_LIBS:
+                df = pd.DataFrame({"speed": speeds})
+                avg_speed = float(df["speed"].mean())
+                max_speed = float(df["speed"].max())
+                std_speed = float(df["speed"].std(ddof=0)) if len(speeds) > 1 else 0.0
+                violations = df[df["speed"] > speed_limit]
+                violation_rate = float(len(violations) / len(df))
+                severe_outliers = int((df["speed"] > speed_limit * 1.25).sum())
+            else:
+                avg_speed = sum(speeds) / len(speeds)
+                max_speed = max(speeds)
+                variance = sum((s - avg_speed) ** 2 for s in speeds) / len(speeds)
+                std_speed = math.sqrt(variance) if len(speeds) > 1 else 0.0
+                violation_rate = sum(1 for s in speeds if s > speed_limit) / len(speeds)
+                severe_outliers = sum(1 for s in speeds if s > speed_limit * 1.25)
             excess_ratio = max(0.0, (avg_speed - speed_limit) / max(speed_limit, 1.0))
-            severe_outliers = int((df["speed"] > speed_limit * 1.25).sum())
         else:
             avg_speed = speed_limit * 0.75
             max_speed = avg_speed
@@ -119,10 +134,8 @@ class RoadRiskEngine:
         outlier_ratio = (severe_outliers / len(speeds)) if speeds else 0.0
         outlier_score = round(min(10.0, outlier_ratio * 25.0 + (2.0 if max_speed > speed_limit * 1.35 else 0.0)), 1)
 
-        total_score = round(
-            float(np.clip(speed_score + condition_score + weather_score + history_score + outlier_score, 0.0, 100.0)),
-            1,
-        )
+        raw_total = speed_score + condition_score + weather_score + history_score + outlier_score
+        total_score = round(min(100.0, max(0.0, float(raw_total))), 1)
         category = self.categorize_risk(total_score)
 
         factors = [
