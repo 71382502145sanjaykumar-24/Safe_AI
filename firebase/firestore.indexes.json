@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "speed_readings",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "roadSectionId", "order": "ASCENDING" },
+        { "fieldPath": "timestamp", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "alerts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "timestamp", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

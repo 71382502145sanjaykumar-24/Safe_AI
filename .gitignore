@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+backend/.venv/
+.venv/
+venv/
+
+# Node & Frontend Build
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# Environment & Secrets (NEVER commit credentials)
+.env
+frontend/.env
+*.pem
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Local runtime demo state
+backend/demo_data.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
