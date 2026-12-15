@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List
 
 from dotenv import load_dotenv
-from flask import Flask, Response, jsonify, request
+from flask import Flask, Response, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 # Ensure project root is on sys.path so ai_model can be imported cleanly
@@ -25,7 +25,8 @@ from backend.store import SafeWayStore, _utc_now  # noqa: E402
 
 load_dotenv(ROOT_DIR / ".env")
 
-app = Flask(__name__)
+DIST_DIR = ROOT_DIR / "frontend" / "dist"
+app = Flask(__name__, static_folder=str(DIST_DIR), static_url_path="")
 cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
 CORS(app, resources={r"/api/*": {"origins": cors_origins}})
 
@@ -630,6 +631,22 @@ def export_report() -> Any:
         mimetype="text/csv",
         headers={"Content-Disposition": "attachment; filename=safeway-ai-report.csv"},
     )
+
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_frontend(path: str) -> Any:
+    """Serve built frontend SPA when Flask handles root/non-API routes."""
+    if path.startswith("api/"):
+        return jsonify({"error": "API endpoint not found."}), 404
+    if DIST_DIR.exists():
+        target = DIST_DIR / path
+        if path and target.is_file():
+            return send_from_directory(str(DIST_DIR), path)
+        index_file = DIST_DIR / "index.html"
+        if index_file.exists():
+            return send_from_directory(str(DIST_DIR), "index.html")
+    return jsonify({"service": "SAFEWAY AI Backend API", "status": "ok", "docs": "/api/health"})
 
 
 if __name__ == "__main__":
