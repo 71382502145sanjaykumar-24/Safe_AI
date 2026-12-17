@@ -1,31 +1,18 @@
 services:
   - type: web
-    name: safeway-ai-backend
+    name: safeway-ai
     runtime: python
     plan: free
-    buildCommand: pip install -r backend/requirements.txt
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && pip install -r backend/requirements.txt
     startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT
     envVars:
       - key: PYTHON_VERSION
         value: "3.13.0"
+      - key: NODE_VERSION
+        value: "22"
       - key: FLASK_ENV
         value: production
       - key: CORS_ORIGINS
         value: "*"
       - key: SENSOR_API_KEY
         generateValue: true
-
-  - type: web
-    name: safeway-ai-frontend
-    runtime: static
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: frontend/dist
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: VITE_API_BASE_URL
-        value: https://safeway-ai-backend.onrender.com/api
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
