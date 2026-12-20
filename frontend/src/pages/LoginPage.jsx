@@ -26,35 +26,37 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#060b16] flex items-center justify-center p-4 overflow-hidden">
+    <div className="relative min-h-screen bg-[#120408] flex items-center justify-center p-4 overflow-hidden">
       {/* Subtle atmospheric AI background */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15 blur-[2px] scale-105"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20 blur-[2px] scale-105"
         style={{ backgroundImage: "url('/images/ai-network.jpg')" }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#060b16]/95 via-[#060b16]/85 to-[#0b1324]/95" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#140408]/95 via-[#22070f]/85 to-[#0c0205]/95" />
 
       <div className="relative z-10 w-full max-w-5xl space-y-5">
-        <div className="grid lg:grid-cols-2 gap-6 bg-[#0b1324]/90 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 lg:p-8 shadow-2xl">
+        <div className="grid lg:grid-cols-2 gap-6 bg-[#16060b]/90 backdrop-blur-md border border-amber-500/25 rounded-2xl p-6 lg:p-8 shadow-2xl shadow-red-950/60">
         {/* Left Hero / Hackathon Demo Role Cards */}
         <div className="flex flex-col justify-between space-y-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-semibold mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               IIT Madras Hackathon Prototype
             </div>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                <ShieldCheck className="w-6 h-6 text-white" />
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-red-700 via-red-600 to-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/20 border border-amber-400/40">
+                <ShieldCheck className="w-6 h-6 text-amber-100" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-white tracking-tight">SAFEWAY AI</h1>
-                <p className="text-xs text-slate-400">
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 bg-clip-text text-transparent tracking-tight">
+                  SAFEWAY AI
+                </h1>
+                <p className="text-xs text-red-200/75">
                   Smart Speed Monitoring & Road Safety System
                 </p>
               </div>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-rose-100/80 leading-relaxed">
               Preventive traffic intelligence for rural roads and highways. Monitor vehicle
               speeds, evaluate explainable 0–100 road risk scores, and issue real-time safety
               warnings.
@@ -62,7 +64,7 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-400/85">
               Quick Demonstration Access (No Hardware Required)
             </p>
             <div className="grid gap-2.5">
@@ -91,26 +93,26 @@ export default function LoginPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => loginDemoRole(item.role)}
-                  className="text-left p-3.5 rounded-xl bg-[#101b33] hover:bg-[#162442] border border-slate-700/70 hover:border-sky-500/50 transition-all group flex items-center justify-between"
+                  className="text-left p-3.5 rounded-xl bg-[#210910] hover:bg-[#2d0c16] border border-red-900/60 hover:border-amber-400/60 transition-all group flex items-center justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-white">{item.title}</span>
-                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded bg-sky-500/15 text-sky-300">
+                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
+                    <p className="text-xs text-rose-200/70 mt-0.5">{item.desc}</p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-sky-400 transition-colors shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-amber-400/70 group-hover:text-amber-300 transition-colors shrink-0" />
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-400 bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+          <div className="text-[11px] text-rose-200/75 bg-[#120408]/80 border border-red-900/50 rounded-xl p-3">
             Auth Mode:{" "}
-            <span className="text-sky-300 font-medium">
+            <span className="text-amber-300 font-medium">
               {isFirebaseConfigured
                 ? "Firebase Authentication Connected"
                 : "Offline Demonstration Mode (Firebase optional via .env)"}
@@ -119,15 +121,15 @@ export default function LoginPage() {
         </div>
 
         {/* Right Form */}
-        <div className="bg-[#080f1d] border border-slate-800/80 rounded-xl p-6 flex flex-col justify-center">
-          <div className="flex gap-2 mb-6 bg-[#0b1324] p-1 rounded-xl border border-slate-800">
+        <div className="bg-[#100408]/95 border border-red-900/50 rounded-xl p-6 flex flex-col justify-center">
+          <div className="flex gap-2 mb-6 bg-[#1a070d] p-1 rounded-xl border border-red-900/60">
             <button
               type="button"
               onClick={() => setMode("login")}
-              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${
+              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
                 mode === "login"
-                  ? "bg-sky-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-gradient-to-r from-red-700 to-amber-600 text-white shadow"
+                  : "text-rose-200/70 hover:text-amber-200"
               }`}
             >
               Sign In
@@ -135,10 +137,10 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setMode("register")}
-              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${
+              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
                 mode === "register"
-                  ? "bg-sky-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-gradient-to-r from-red-700 to-amber-600 text-white shadow"
+                  : "text-rose-200/70 hover:text-amber-200"
               }`}
             >
               Register
@@ -146,7 +148,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs">
+            <div className="mb-4 p-3 rounded-lg bg-red-500/15 border border-red-500/40 text-red-200 text-xs">
               {error}
             </div>
           )}
@@ -154,66 +156,66 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "register" && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-amber-200/90 mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <User className="w-4 h-4 text-amber-400/70 absolute left-3 top-2.5" />
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0b1324] border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a070d] border border-red-900/60 text-sm text-white placeholder:text-rose-300/40 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-amber-200/90 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Mail className="w-4 h-4 text-amber-400/70 absolute left-3 top-2.5" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@safeway.ai"
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0b1324] border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500"
+                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a070d] border border-red-900/60 text-sm text-white placeholder:text-rose-300/40 focus:outline-none focus:border-amber-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-amber-200/90 mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-amber-400/70 absolute left-3 top-2.5" />
                 <input
                   type="password"
                   required
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0b1324] border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500"
+                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a070d] border border-red-900/60 text-sm text-white focus:outline-none focus:border-amber-400"
                 />
               </div>
             </div>
 
             {mode === "register" && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-amber-200/90 mb-1.5">
                   Account Role
                 </label>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0b1324] border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1a070d] border border-red-900/60 text-sm text-white focus:outline-none focus:border-amber-400"
                 >
                   <option value="public_user">Public User (Commuter)</option>
                   <option value="traffic_authority">Traffic Authority</option>
@@ -225,7 +227,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all disabled:opacity-60"
+              className="w-full py-2.5 rounded-lg bg-gradient-to-r from-red-700 via-red-600 to-amber-500 hover:from-red-600 hover:to-amber-400 text-white font-semibold text-sm shadow-lg shadow-red-900/40 border border-amber-400/30 transition-all disabled:opacity-60"
             >
               {loading
                 ? "Authenticating..."
@@ -258,17 +260,17 @@ export default function LoginPage() {
           ].map((card) => (
             <div
               key={card.title}
-              className="group relative h-32 rounded-2xl overflow-hidden border border-slate-800/80 bg-[#0b1324] shadow-lg"
+              className="group relative h-32 rounded-2xl overflow-hidden border border-amber-500/25 bg-[#16060b] shadow-lg shadow-red-950/50"
             >
               <img
                 src={card.src}
                 alt={card.title}
                 className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060b16] via-[#060b16]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#120408] via-[#120408]/55 to-transparent" />
               <div className="absolute bottom-2.5 left-3.5 right-3.5">
                 <p className="text-xs font-bold text-white">{card.title}</p>
-                <p className="text-[11px] text-sky-300/90 truncate">{card.subtitle}</p>
+                <p className="text-[11px] text-amber-300/90 truncate">{card.subtitle}</p>
               </div>
             </div>
           ))}
