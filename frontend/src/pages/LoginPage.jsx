@@ -26,8 +26,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060b16] flex items-center justify-center p-4">
-      <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-6 bg-[#0b1324] border border-slate-800/80 rounded-2xl p-6 lg:p-8 shadow-2xl">
+    <div className="relative min-h-screen bg-[#060b16] flex items-center justify-center p-4 overflow-hidden">
+      {/* Subtle atmospheric AI background */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15 blur-[2px] scale-105"
+        style={{ backgroundImage: "url('/images/ai-network.jpg')" }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#060b16]/95 via-[#060b16]/85 to-[#0b1324]/95" />
+
+      <div className="relative z-10 w-full max-w-5xl space-y-5">
+        <div className="grid lg:grid-cols-2 gap-6 bg-[#0b1324]/90 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 lg:p-8 shadow-2xl">
         {/* Left Hero / Hackathon Demo Role Cards */}
         <div className="flex flex-col justify-between space-y-6">
           <div>
@@ -226,6 +234,44 @@ export default function LoginPage() {
                 : "Create Account"}
             </button>
           </form>
+        </div>
+        </div>
+
+        {/* 3-Card AI Platform Visual Showcase */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[
+            {
+              src: "/images/ai-guardian.jpg",
+              title: "Smart Speed Telemetry",
+              subtitle: "Real-time speed monitoring & violation detection",
+            },
+            {
+              src: "/images/ai-telemetry.jpg",
+              title: "Explainable AI Risk Engine",
+              subtitle: "Transparent 0–100 corridor safety scoring",
+            },
+            {
+              src: "/images/ai-network.jpg",
+              title: "Preventive Safety Network",
+              subtitle: "Highway & rural road warning intelligence",
+            },
+          ].map((card) => (
+            <div
+              key={card.title}
+              className="group relative h-32 rounded-2xl overflow-hidden border border-slate-800/80 bg-[#0b1324] shadow-lg"
+            >
+              <img
+                src={card.src}
+                alt={card.title}
+                className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060b16] via-[#060b16]/50 to-transparent" />
+              <div className="absolute bottom-2.5 left-3.5 right-3.5">
+                <p className="text-xs font-bold text-white">{card.title}</p>
+                <p className="text-[11px] text-sky-300/90 truncate">{card.subtitle}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

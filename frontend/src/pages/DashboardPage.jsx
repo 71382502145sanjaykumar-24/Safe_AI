@@ -116,14 +116,22 @@ export default function DashboardPage({ onNavigate }) {
   return (
     <div className="space-y-6">
       {/* Header + Demo Simulation Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#0b1324] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-cover bg-center opacity-20"
+          style={{
+            backgroundImage: "url('/images/ai-guardian.jpg')",
+            maskImage: "linear-gradient(to left, rgba(0,0,0,0.9), transparent)",
+            WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,0.9), transparent)",
+          }}
+        />
+        <div className="relative z-10">
           <h2 className="text-xl font-bold text-white">Live Safety Dashboard</h2>
           <p className="text-xs text-slate-400">
             Real-time road safety overview • Demonstration Mode (Simulated + Manual Telemetry)
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="relative z-10 flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setAutoSim((v) => !v)}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${

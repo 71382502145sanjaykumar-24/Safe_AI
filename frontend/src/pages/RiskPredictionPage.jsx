@@ -258,19 +258,33 @@ export default function RiskPredictionPage() {
 
       {/* Future ML Architecture Card */}
       {mlArch && (
-        <div className="bg-[#0b1324] border border-slate-800/80 rounded-2xl p-5">
-          <div className="flex items-center gap-2 mb-2">
-            <Cpu className="w-4 h-4 text-indigo-400" />
-            <h3 className="text-sm font-semibold text-white">Future-Ready ML Pipeline Architecture</h3>
+        <div className="bg-[#0b1324] border border-slate-800/80 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-2">
+              <Cpu className="w-4 h-4 text-indigo-400" />
+              <h3 className="text-sm font-semibold text-white">Future-Ready ML Pipeline Architecture</h3>
+            </div>
+            <p className="text-xs text-slate-300 mb-3">{mlArch.note}</p>
+            <div className="flex flex-wrap gap-2 text-[11px]">
+              <span className="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                Pipeline: {mlArch.pipelineSteps?.join(" → ")}
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">
+                Trained on Real Data: {mlArch.isTrainedOnRealData ? "Yes" : "No (Awaiting Validated Dataset)"}
+              </span>
+            </div>
           </div>
-          <p className="text-xs text-slate-300 mb-3">{mlArch.note}</p>
-          <div className="flex flex-wrap gap-2 text-[11px]">
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-              Pipeline: {mlArch.pipelineSteps?.join(" → ")}
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">
-              Trained on Real Data: {mlArch.isTrainedOnRealData ? "Yes" : "No (Awaiting Validated Dataset)"}
-            </span>
+          <div className="flex gap-2.5 shrink-0">
+            <img
+              src="/images/ai-telemetry.jpg"
+              alt="AI Telemetry Architecture"
+              className="w-28 h-20 object-cover rounded-xl border border-slate-700/80"
+            />
+            <img
+              src="/images/ai-network.jpg"
+              alt="ML Neural Workflow"
+              className="w-28 h-20 object-cover rounded-xl border border-slate-700/80"
+            />
           </div>
         </div>
       )}
