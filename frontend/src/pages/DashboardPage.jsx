@@ -85,43 +85,43 @@ export default function DashboardPage({ onNavigate }) {
       label: "Monitored Road Sections",
       value: kpis.totalRoadSections,
       icon: Route,
-      accent: "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-      cardBorder: "border-emerald-500/25",
+      accent: "text-amber-300 bg-amber-500/15 border-amber-400/35",
+      cardBorder: "border-amber-500/30",
     },
     {
       label: "Total Speed Readings",
       value: kpis.totalSpeedReadings,
       icon: Activity,
-      accent: "text-violet-400 bg-violet-500/15 border-violet-500/30",
-      cardBorder: "border-violet-500/25",
+      accent: "text-orange-400 bg-orange-500/15 border-orange-500/35",
+      cardBorder: "border-orange-500/30",
     },
     {
       label: "Speed-Limit Violations",
       value: kpis.speedViolations,
       icon: AlertTriangle,
-      accent: "text-amber-400 bg-amber-500/15 border-amber-500/30",
-      cardBorder: "border-violet-500/20",
+      accent: "text-yellow-300 bg-yellow-500/15 border-yellow-400/35",
+      cardBorder: "border-amber-500/25",
     },
     {
       label: "High-Risk Road Sections",
       value: kpis.highRiskSections,
       icon: ShieldAlert,
-      accent: "text-rose-400 bg-rose-500/15 border-rose-500/30",
-      cardBorder: "border-violet-500/20",
+      accent: "text-orange-300 bg-orange-600/20 border-orange-500/35",
+      cardBorder: "border-orange-500/25",
     },
     {
       label: "Avg Vehicle Speed",
       value: `${kpis.avgSpeedKmh} km/h`,
       icon: Gauge,
-      accent: "text-emerald-300 bg-emerald-500/15 border-emerald-500/30",
-      cardBorder: "border-emerald-500/25",
+      accent: "text-amber-300 bg-amber-500/15 border-amber-400/35",
+      cardBorder: "border-amber-500/30",
     },
   ];
 
   return (
     <div className="space-y-6">
       {/* Header + Demo Simulation Controls */}
-      <div className="relative overflow-hidden rounded-2xl border border-violet-500/30 bg-gradient-to-r from-[#130b29] via-[#0e1526] to-[#071f1a] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-violet-950/30">
+      <div className="relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-r from-[#1f1206] via-[#181008] to-[#120b05] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-amber-950/30">
         <div
           className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-cover bg-center opacity-20"
           style={{
@@ -131,10 +131,10 @@ export default function DashboardPage({ onNavigate }) {
           }}
         />
         <div className="relative z-10">
-          <h2 className="text-xl font-bold bg-gradient-to-r from-emerald-300 via-teal-200 to-violet-300 bg-clip-text text-transparent">
+          <h2 className="text-xl font-bold bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
             Live Safety Dashboard
           </h2>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-amber-100/75">
             Real-time road safety overview • Demonstration Mode (Simulated + Manual Telemetry)
           </p>
         </div>
@@ -143,24 +143,24 @@ export default function DashboardPage({ onNavigate }) {
             onClick={() => setAutoSim((v) => !v)}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
               autoSim
-                ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
-                : "bg-[#140e29] text-violet-200 border-violet-500/35 hover:border-emerald-400/50"
+                ? "bg-amber-500/20 text-yellow-200 border-amber-400/60"
+                : "bg-[#1d1208] text-amber-200 border-amber-500/35 hover:border-orange-400/60"
             }`}
           >
-            <span className={`w-2 h-2 rounded-full ${autoSim ? "bg-emerald-400 animate-ping" : "bg-violet-400"}`} />
+            <span className={`w-2 h-2 rounded-full ${autoSim ? "bg-yellow-300 animate-ping" : "bg-orange-400"}`} />
             {autoSim ? "Auto-Simulation ON (5s)" : "Start Auto-Simulation"}
           </button>
           <button
             onClick={handleSimulateBurst}
             disabled={simulating}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-600 to-violet-600 hover:from-emerald-500 hover:to-violet-500 text-white shadow-md shadow-violet-900/40 transition-all disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold shadow-md shadow-orange-950/40 transition-all disabled:opacity-60"
           >
             <Play className="w-3.5 h-3.5" />
             {simulating ? "Generating..." : "Simulate 5 Readings"}
           </button>
           <button
             onClick={fetchDashboard}
-            className="p-2 rounded-xl bg-[#140e29] border border-violet-500/35 text-violet-200 hover:text-emerald-300 hover:border-emerald-400/50 transition-colors"
+            className="p-2 rounded-xl bg-[#1d1208] border border-amber-500/35 text-amber-200 hover:text-orange-300 hover:border-orange-400/60 transition-colors"
             title="Refresh Dashboard"
           >
             <RefreshCw className="w-4 h-4" />
@@ -175,10 +175,10 @@ export default function DashboardPage({ onNavigate }) {
           return (
             <div
               key={c.label}
-              className={`bg-gradient-to-br from-[#0e1024] to-[#0a181a] border ${c.cardBorder} rounded-2xl p-4 flex items-center justify-between shadow-sm`}
+              className={`bg-gradient-to-br from-[#140e07] to-[#1a1108] border ${c.cardBorder} rounded-2xl p-4 flex items-center justify-between shadow-sm`}
             >
               <div>
-                <p className="text-xs text-slate-400 font-medium">{c.label}</p>
+                <p className="text-xs text-amber-200/70 font-medium">{c.label}</p>
                 <p className="text-2xl font-bold text-white mt-1">{c.value}</p>
               </div>
               <div className={`w-11 h-11 rounded-xl border flex items-center justify-center ${c.accent}`}>
@@ -191,15 +191,15 @@ export default function DashboardPage({ onNavigate }) {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-[#0d1022] border border-violet-500/25 rounded-2xl p-5">
+        <div className="lg:col-span-2 bg-[#120d07] border border-amber-500/25 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-white">Speed Trend vs Configured Limit</h3>
-              <p className="text-xs text-slate-400">Latest 20 vehicle speed readings (km/h)</p>
+              <p className="text-xs text-amber-200/65">Latest 20 vehicle speed readings (km/h)</p>
             </div>
             <button
               onClick={() => onNavigate("speed")}
-              className="text-xs text-emerald-400 hover:text-emerald-300 font-medium"
+              className="text-xs text-amber-400 hover:text-yellow-300 font-medium"
             >
               View All →
             </button>
@@ -209,17 +209,17 @@ export default function DashboardPage({ onNavigate }) {
               <AreaChart data={speedTrend}>
                 <defs>
                   <linearGradient id="speedGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#fbbf24" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#ea580c" stopOpacity={0.03} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e2238" />
-                <XAxis dataKey="time" stroke="#94a3b8" fontSize={11} />
-                <YAxis stroke="#94a3b8" fontSize={11} unit=" km/h" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2c1d0d" />
+                <XAxis dataKey="time" stroke="#d6b38c" fontSize={11} />
+                <YAxis stroke="#d6b38c" fontSize={11} unit=" km/h" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#130f26",
-                    borderColor: "#7c3aed",
+                    backgroundColor: "#1a1108",
+                    borderColor: "#f59e0b",
                     borderRadius: "10px",
                     fontSize: "12px",
                   }}
@@ -228,7 +228,7 @@ export default function DashboardPage({ onNavigate }) {
                   type="monotone"
                   dataKey="speedKmh"
                   name="Recorded Speed"
-                  stroke="#a78bfa"
+                  stroke="#fbbf24"
                   strokeWidth={2.5}
                   fill="url(#speedGrad)"
                 />
@@ -236,7 +236,7 @@ export default function DashboardPage({ onNavigate }) {
                   type="monotone"
                   dataKey="speedLimitKmh"
                   name="Speed Limit"
-                  stroke="#10b981"
+                  stroke="#f97316"
                   strokeDasharray="4 4"
                   strokeWidth={2}
                   fill="none"
@@ -246,15 +246,15 @@ export default function DashboardPage({ onNavigate }) {
           </div>
         </div>
 
-        <div className="bg-[#0d1022] border border-emerald-500/25 rounded-2xl p-5">
+        <div className="bg-[#120d07] border border-orange-500/25 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-white">Road Risk Distribution</h3>
-              <p className="text-xs text-slate-400">By corridor risk category</p>
+              <p className="text-xs text-amber-200/65">By corridor risk category</p>
             </div>
             <button
               onClick={() => onNavigate("risk")}
-              className="text-xs text-violet-400 hover:text-violet-300 font-medium"
+              className="text-xs text-orange-400 hover:text-amber-300 font-medium"
             >
               Explain →
             </button>
